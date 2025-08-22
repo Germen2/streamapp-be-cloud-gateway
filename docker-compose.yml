@@ -1,0 +1,22 @@
+version: '3.9'
+
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: streamapp-gateway
+    ports:
+      - "8085:8085"
+    env_file:
+      - .env
+    environment:
+      SPRING_DATASOURCE_EUREKA_DEFAULTZONE: ${SPRING_DATASOURCE_EUREKA_DEFAULTZONE}  # URL de Eureka
+      FRONTEND_URL: ${FRONTEND_URL}
+    networks:
+      - streamapp-network
+
+networks:
+  streamapp-network:
+    external: true
+
